@@ -1,0 +1,7 @@
+---
+// Put your Instagram handle here (without @)
+const HANDLE = 'celiiiab_mtl';
+const url = HANDLE ? `https://ig.me/m/${HANDLE}` : 'https://www.instagram.com/';
+---
+<a class="button" href={url}>{Astro.props.label}</a>
+<p><a href="mailto:celiiiab@pm.me">{Astro.url.pathname.startsWith('/en') ? 'or email celiiiab@pm.me' : 'ou par courriel : celiiiab@pm.me'}</a></p>

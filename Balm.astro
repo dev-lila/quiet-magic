@@ -1,0 +1,14 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Contact from './Contact.astro';
+const fr = Astro.props.lang === 'fr';
+---
+<Layout lang={Astro.props.lang} title={fr ? 'Baume-Sérum Rituel | Celiiia B.' : 'Ritual Serum-Balm | Celiiia B.'} alt={fr ? '/en/balm/' : '/baume/'}>
+<h1 class="product">{fr ? 'Baume-Sérum Rituel' : 'Ritual Serum-Balm'}</h1>
+<p>{fr ? 'Fait en toutes petites quantités, avec des ingrédients naturels choisis après beaucoup (beaucoup) de recherche. Un peu d’apothicaire, un peu de sorcière des bois, et une raison d’être : ma propre peau.' : 'Made in tiny batches, with natural ingredients chosen after a lot (a lot) of research. Part apothecary, part hedge witch, and made for a reason: my own skin.'}</p>
+<p>{fr ? 'Ce premier lot compte 26 pots de 30 ml et 15 échantillons de 5 ml.' : 'This first batch is 26 jars of 30 ml and 15 samplers of 5 ml.'}</p>
+<h2>{fr ? 'Les ingrédients' : 'The ingredients'}</h2>
+<p>{fr ? 'La liste détaillée, avec le rôle de chacun, arrive bientôt.' : 'The detailed list, with what each one does, is coming soon.'}</p>
+<p>{fr ? 'En vente en personne, à mon studio. Écrivez-moi pour passer.' : 'Available in person at my studio. Message me to drop by.'}</p>
+<Contact label={fr ? 'Écrivez-moi sur Instagram' : 'DM me on Instagram'} />
+</Layout>
