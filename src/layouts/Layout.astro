@@ -1,6 +1,6 @@
 ---
 import logo from '../assets/brand/logo.svg?raw';
-const { lang, title, alt } = Astro.props;
+const { lang, title, alt, center } = Astro.props;
 const fr = lang === 'fr';
 ---
 <!doctype html>
@@ -13,7 +13,7 @@ const fr = lang === 'fr';
 </head>
 <body>
 <header><a href={alt} lang={fr ? 'en' : 'fr'}>{fr ? 'English' : 'Français'}</a></header>
-<main>
+<main class={center ? 'center' : undefined}>
 <a class="logo" href={fr ? '/' : '/en/'} aria-label="Celiiia B." set:html={logo} />
 <slot />
 </main>
@@ -21,20 +21,21 @@ const fr = lang === 'fr';
 <style is:global>
 :root{--night:#220000;--tan:#D99529;--red:#ED174C;--bone:#F3E6D8}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(90% 55% at 0% 20%,rgba(237,23,76,.20),transparent 70%),radial-gradient(90% 55% at 100% 75%,rgba(217,149,41,.18),transparent 70%),var(--night);color:var(--bone);font:1.05rem/1.65 Figtree,sans-serif;text-align:left}
+body{margin:0;min-height:100vh;background:radial-gradient(90% 55% at 0% 20%,rgba(237,23,76,.20),transparent 70%),radial-gradient(90% 55% at 100% 75%,rgba(217,149,41,.18),transparent 70%),var(--night);color:var(--bone);font:clamp(1.05rem,.9rem + .35vw,1.3rem)/1.65 Figtree,sans-serif;text-align:left}
 header{text-align:right;padding:1rem 1.25rem}
 a{color:var(--tan)}
-main{max-width:34rem;margin:auto;padding:1rem 1.5rem 4rem}
-.logo{display:block;width:75%;margin:1rem auto 3.5rem;color:var(--bone);transform:rotate(-8deg)}
+main.center{text-align:center}
+main{max-width:44em;margin:auto;padding:1rem 1.5rem 4rem}
+.logo{display:block;width:75%;max-width:28em;margin:1rem auto 5.5rem;color:var(--bone);transform:rotate(-8deg)}
 .logo svg{width:100%;height:auto;fill:currentColor}
 h1,h2{font-weight:400;line-height:1.25}
 .product{font-family:Amarante,serif;text-transform:uppercase;margin:0 0 2rem}
 .product small{display:block;font-size:.65em;margin-top:.25rem}
 h2:not(.product){font:600 .9rem/1.4 Figtree,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--tan);margin:3.5rem 0 1.25rem}
 .cta{text-align:center;margin:2rem 0 .5rem}
-.button{display:inline-block;padding:.8rem 1.6rem;border-radius:2rem;box-shadow:inset 0 0 14px 2px var(--red);color:var(--bone);text-decoration:none}
-.button:hover,.button:focus-visible{box-shadow:inset 0 0 24px 8px var(--red)}
+.button{display:inline-block;padding:.8rem 1.6rem;border-radius:2rem;box-shadow:inset 0 0 9px 0 var(--red);color:var(--bone);text-decoration:none}
+.button:hover,.button:focus-visible{background:var(--red);box-shadow:none;color:var(--night)}
 summary{cursor:pointer;color:var(--tan)}
-footer{max-width:34rem;margin:auto;padding:2rem 1.5rem;color:var(--tan);font-size:.9rem}
+footer{text-align:center;max-width:44em;margin:auto;padding:2rem 1.5rem;color:var(--tan);font-size:.9rem}
 </style>
 </body></html>
