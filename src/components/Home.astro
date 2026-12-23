@@ -4,8 +4,10 @@ import Contact from './Contact.astro';
 const fr = Astro.props.lang === 'fr';
 ---
 <Layout lang={Astro.props.lang} title="Celiiia B." alt={fr ? '/en/' : '/'}>
-<p>{fr ? 'Je suis Célia, designer graphique et vraie nerd des soins pour la peau. Quiet Magic – Magie Douce a commencé par un baume que je faisais pour moi, peaufiné pendant des années, jusqu’à ce qu’il soit trop bon pour le garder.' : 'I’m Célia, a graphic designer and incurable skincare nerd. Quiet Magic began as a balm I made for myself, tweaked over years, until it was too good not to share.'}</p>
-<h2 class="product">Quiet Magic – Magie Douce</h2>
-<a class="button" href={fr ? '/baume/' : '/en/balm/'}>{fr ? 'Découvrir le baume-sérum' : 'Meet the serum-balm'}</a>
-<p><Contact label={fr ? 'Écrivez-moi sur Instagram' : 'DM me on Instagram'} /></p>
+<p>{fr ? 'Célia est une créatrice aux multiples passions, avec tellement de cordes à son arc que c’est en fait une harpe.' : 'Célia is a multi-passionate creator with so many strings to her bow that it’s actually a harp.'}</p>
+<p>{fr ? 'Soins botaniques, design graphique, cartes oracle, ateliers de tableaux de vision : elle les fait vibrer ensemble, pour en tirer quelque chose de beau et de relié. Le but, c’est de jouer.' : 'Natural skincare, graphic design, oracle cards, vision board workshops: she plays them together, making something beautiful and connected. The playing is the point.'}</p>
+<h2 class="product">{fr ? 'Magie Douce – Quiet Magic' : 'Quiet Magic – Magie Douce'}</h2>
+<p>{fr ? 'Fait main à Tiohtià:ke / Montréal.' : 'Handcrafted in Tiohtià:ke / Montreal.'}</p>
+<p class="cta"><a class="button" href={fr ? '/baume/' : '/en/balm/'}>{fr ? 'Découvrir le Baume+Sérum' : 'Meet the Serum+Balm'}</a></p>
+<Contact label={fr ? 'Écrivez-moi sur Instagram' : 'DM me on Instagram'} />
 </Layout>

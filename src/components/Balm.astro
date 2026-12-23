@@ -2,13 +2,23 @@
 import Layout from '../layouts/Layout.astro';
 import Contact from './Contact.astro';
 const fr = Astro.props.lang === 'fr';
+const t = (f, e) => fr ? f : e;
 ---
-<Layout lang={Astro.props.lang} title={fr ? 'Baume-Sérum Rituel | Celiiia B.' : 'Ritual Serum-Balm | Celiiia B.'} alt={fr ? '/en/balm/' : '/baume/'}>
-<h1 class="product">{fr ? 'Baume-Sérum Rituel' : 'Ritual Serum-Balm'}</h1>
-<p>{fr ? 'Fait en toutes petites quantités, avec des ingrédients naturels choisis après beaucoup (beaucoup) de recherche. Un peu d’apothicaire, un peu de sorcière des bois, et une raison d’être : ma propre peau.' : 'Made in tiny batches, with natural ingredients chosen after a lot (a lot) of research. Part apothecary, part hedge witch, and made for a reason: my own skin.'}</p>
-<p>{fr ? 'Ce premier lot compte 26 pots de 30 ml et 15 échantillons de 5 ml.' : 'This first batch is 26 jars of 30 ml and 15 samplers of 5 ml.'}</p>
-<h2>{fr ? 'Les ingrédients' : 'The ingredients'}</h2>
-<p>{fr ? 'La liste détaillée, avec le rôle de chacun, arrive bientôt.' : 'The detailed list, with what each one does, is coming soon.'}</p>
-<p>{fr ? 'En vente en personne, à mon studio. Écrivez-moi pour passer.' : 'Available in person at my studio. Message me to drop by.'}</p>
-<Contact label={fr ? 'Écrivez-moi sur Instagram' : 'DM me on Instagram'} />
+<Layout lang={Astro.props.lang} title={t('Baume+Sérum Rituel | Celiiia B.','Ritual Serum+Balm | Celiiia B.')} alt={t('/en/balm/','/baume/')}>
+<h1 class="product">{t('Magie Douce','Quiet Magic')}<small>{t('Baume+Sérum Rituel','Ritual Serum+Balm')}</small></h1>
+<p>{t('Un baume botanique qui fond sur la peau instantanément.','A botanical balm that melts into the skin instantly.')}</p>
+<p>{t('Le beurre de kokum, le jojoba doré, l’huile de rose musquée du Chili et l’huile de camélia travaillent de concert pour nourrir la peau en profondeur, retenir l’hydratation et soutenir son renouvellement naturel, sans effet gras.','Kokum butter, golden jojoba, Chilean rosehip oil and camellia oil work together to deeply nourish the skin, hold in moisture and support its natural renewal, without feeling greasy.')}</p>
+<p>{t('Les actifs végétaux doux, bakuchiol et astaxanthine, aident à atténuer les ridules et à protéger la peau du stress quotidien, tandis que la synergie d’huiles essentielles apaise et laisse un sillage mystique. Sans ingrédients de synthèse : seulement des plantes et tous leurs bienfaits.','Gentle plant actives, bakuchiol and astaxanthin, help soften fine lines and protect the skin from daily stress, while the essential oil blend soothes and leaves a mystical trail. No synthetic ingredients: just plants and all their goodness.')}</p>
+<p>{t('Fait main en micro-lots à Tiohtià:ke / Montréal. Offert en pot de verre ambré de 5 ml et 30 ml.','Handmade in micro-batches in Tiohtià:ke / Montreal. Available in 5 ml and 30 ml amber glass jars.')}</p>
+<p>{t('Il est né d’un baume que je faisais pour moi, peaufiné pendant des années, jusqu’à ce qu’il soit trop bon pour le garder.','It began as a balm I made for myself, tweaked over years, until it was too good not to share.')}</p>
+<h2>{t('Le rituel','The ritual')}</h2>
+<p>{t('Après le nettoyage ou une brume de votre hydrolat favori, masser une très petite quantité (un demi-pois !) sur le visage humide. Matin et/ou soir.','After cleansing or a mist of your favourite hydrosol, massage a tiny amount (half a pea!) into a damp face. Morning and/or night.')}</p>
+<details><summary>{t('Mon rituel complet','My full ritual')}</summary>
+<p>{t('Le soir : je masse une huile quelques minutes pour nettoyer en profondeur et détendre le visage et le cou (j’adore l’huile de chanvre, abordable et douce). Je pose ensuite une débarbouillette chaude, bien essorée, sur le visage : on veut la vapeur, pas les gouttes. Quand la chaleur a fait fondre la journée, j’essuie doucement, et je répète jusqu’à ce que toute l’huile soit partie. Je tapote pour sécher, je vaporise un hydrolat (j’aime rose et achillée), puis je fais fondre un peu de Magie Douce entre mes doigts et je l’applique sur le visage, le contour des yeux et le cou.','At night: I massage in an oil for a few minutes to cleanse deeply and release tension in the face and neck (I love hemp seed oil, affordable and lovely on the skin). Then a hot washcloth, well wrung out, goes over my face: you want the steam, not the drips. Once the warmth has melted the day off, I gently wipe, and repeat until all the oil is gone. I pat dry, mist a hydrosol (I love rose with yarrow), then melt a little Quiet Magic between my fingers and apply it to face, eye contour and neck.')}</p>
+<p>{t('Le matin : un lavage rapide au miel cru sur les mains mouillées, ou quelques « poudres magiques » d’herbes et d’argiles si j’ai été paresseuse la veille. Je rince, je sèche, puis l’hydrolat et le baume.','In the morning: a quick wash with raw honey on wet hands, or a few “sprinkles” of herbs and clays if I was lazy the night before. Rinse, dry, then hydrosol and balm.')}</p></details>
+<h2>{t('Les ingrédients','The ingredients')}</h2>
+<p lang="la">Garcinia Indica Seed Butter, Simmondsia Chinensis*, Rosa rubiginosa seed oil*, Camellia sinensis seed oil*, Lecithin, Bakuchiol, Tocopherol, Astaxanthin, Essential oils (0.5%): Theobroma cacao*, Boswellia carterii*, Bursera graveolens**, Cistus ladaniferus*, Copaifera officinalis**, Daucus carota*, Styrax benzoe tonkinensis*, Tanacetum annuum*.</p>
+<p><small>{t('* Biologique  ** Sauvage','* Organic  ** Wild-harvested')}</small></p>
+<p>{t('Beurre de kokum, jojoba doré (États-Unis), rose musquée du Chili, camélia, lécithine de tournesol, bakuchiol, vitamine E, astaxanthine. Huiles essentielles : cacao (Inde et Pérou), encens, fruit de palo santo, labdanum, copaïba (Brésil), carotte, benjoin et tanaisie bleue.','Kokum butter, golden jojoba oil (USA), Chilean rosehip oil, camellia oil, sunflower lecithin, bakuchiol, vitamin E, astaxanthin. Essential oils: cacao (India and Peru), frankincense, palo santo fruit, labdanum, copaiba (Brazil), carrot, benzoin and blue tansy.')}</p>
+<Contact label={t('Écrivez-moi sur Instagram','DM me on Instagram')} />
 </Layout>
